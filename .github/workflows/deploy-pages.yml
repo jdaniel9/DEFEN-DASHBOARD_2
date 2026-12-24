@@ -32,5 +32,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # GitHub puede tardar unos segundos en listar el paquete recién subido
+      # (actions/deploy-pages#451); sin esta pausa la publicación falla a veces.
+      - name: Esperar a que el paquete esté disponible
+        run: sleep 15
       - id: deployment
         uses: actions/deploy-pages@v4
