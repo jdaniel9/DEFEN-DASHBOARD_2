@@ -1280,6 +1280,10 @@ async function supabaseIniciarRetornoArmamento(payload) {
     return supabaseRpc('start_weapon_return', { p_payload: payload });
 }
 
+async function supabaseEnviarEntreRastrillos(payload) {
+    return supabaseRpc('start_weapon_storage_transfer', { p_payload: payload });
+}
+
 async function supabaseSubsanarDestinoArmamento(payload) {
     return supabaseRpc('admin_retarget_weapons_in_transit', { p_payload: payload });
 }

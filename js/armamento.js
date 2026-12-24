@@ -479,6 +479,9 @@ function renderTablaArmamento() {
                     : esActiva && !a.bloqueadaAsignacion && !a.idMantenimientoActual && typeof usuarioPuedeGenerarActas === 'function' && usuarioPuedeGenerarActas()
                     ? `<button onclick="abrirGeneradorActa('${(a.serie||'').replace(/'/g,"\\'")}')"
                          style="font-size:8px;font-weight:900;background:#0f172a;color:white;padding:3px 8px;border-radius:5px;border:none;cursor:pointer;" title="Generar acta de entrega">📄 Acta</button>`
+                    : estadoNormalizado === 'rastrillo' && !a.idMantenimientoActual && typeof abrirEnvioDesdeRastrillo === 'function' && typeof usuarioPuedeGenerarActas === 'function' && usuarioPuedeGenerarActas()
+                    ? `<button onclick="abrirEnvioDesdeRastrillo('${encodeURIComponent(a.serie||'').replace(/'/g,'%27')}')"
+                         style="font-size:8px;font-weight:900;background:#1d4ed8;color:white;padding:3px 8px;border-radius:5px;border:none;cursor:pointer;" title="Enviar a otro rastrillo o a un proyecto">📦 Enviar</button>`
                     : '<span style="color:#e2e8f0;">—</span>'}
             </td>
         </tr>`;
